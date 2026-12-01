@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play browser games online.">
+    <title>Game Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">GAME<span>HUB</span></a>
+
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#recent">Recently Played</a>
+            <a href="#games">All Games</a>
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR GAMING DESTINATION</span>
+                <h1>PLAY YOUR<br><span>FAVORITE GAMES.</span></h1>
+                <p>Discover, explore and play browser games directly in your browser.</p>
+                <a href="#games" class="hero-button">EXPLORE GAMES</a>
+            </div>
+        </section>
+
+        <section class="section" id="recent">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+                    <h2>Recently Played</h2>
+                </div>
+            </div>
+
+            <div id="recent-games" class="game-grid">
+                <p class="empty-message">You haven't played any games yet.</p>
+            </div>
+        </section>
+
+        <section class="section" id="games">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">FIND YOUR NEXT GAME</span>
+                    <h2>All Games</h2>
+                </div>
+
+                <span id="game-count" class="game-count">0 Games</span>
+            </div>
+
+            <div class="game-controls">
+                <input
+                    type="search"
+                    id="game-search"
+                    placeholder="Search games..."
+                    aria-label="Search games"
+                >
+
+                <div class="categories">
+                    <button class="category active" data-filter="all">All</button>
+                    <button class="category" data-filter="action">Action</button>
+                    <button class="category" data-filter="arcade">Arcade</button>
+                    <button class="category" data-filter="racing">Racing</button>
+                    <button class="category" data-filter="puzzle">Puzzle</button>
+                </div>
+            </div>
+
+            <div id="all-games" class="game-grid">
+                <p class="empty-message">Games will appear here soon.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="#home" class="logo">GAME<span>HUB</span></a>
+        <p>Your own browser gaming platform.</p>
+    </footer>
+
+</body>
+</html>
