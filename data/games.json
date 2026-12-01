@@ -1,0 +1,11 @@
+
+[
+    {
+        "id": "test-game",
+        "name": "Test Game",
+        "description": "Your first browser game.",
+        "category": "arcade",
+        "url": "games/test-game/index.html",
+        "thumbnail": "https://placehold.co/600x375/111827/438cff?text=Test+Game"
+    }
+]
