@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Target Rush - Game Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #090d16;
+    color: #f4f7ff;
+    font-family: Arial, sans-serif;
+}
+
+.game {
+    width: 100%;
+    max-width: 700px;
+    padding: 25px;
+    background: #111827;
+    border: 1px solid #253247;
+    border-radius: 16px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h1 span {
+    color: #438cff;
+}
+
+.subtitle {
+    color: #8995a9;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #090d16;
+    border-radius: 10px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: #438cff;
+}
+
+.stat span {
+    color: #8995a9;
+    font-size: 12px;
+}
+
+#arena {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    background: #090d16;
+    border: 1px solid #253247;
+    border-radius: 12px;
+}
+
+#target {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    display: none;
+    padding: 0;
+    border: 5px solid #a8ccff;
+    border-radius: 50%;
+    background: #438cff;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 22px rgba(67,140,255,.6);
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    background: #438cff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #69a4ff;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#message {
+    min-height: 24px;
+    color: #8995a9;
+    margin-top: 16px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #8995a9;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back:hover {
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+    <h1>TARGET <span>RUSH</span></h1>
+
+    <p class="subtitle">
+        Hit as many targets as possible in 20 seconds.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="score">0</strong>
+            <span>SCORE</span>
+        </div>
+
+        <div class="stat">
+            <strong id="time">20</strong>
+            <span>SECONDS</span>
+        </div>
+    </div>
+
+    <div id="arena">
+        <button id="target" aria-label="Hit target"></button>
+    </div>
+
+    <button id="start">START GAME</button>
+
+    <p id="message">Press START GAME to begin.</p>
+
+    <a class="back" href="../../index.html">
+        ← Back to Game Hub
+    </a>
+
+</main>
+
+<script>
+"use strict";
+
+const arena = document.getElementById("arena");
+const target = document.getElementById("target");
+const startButton = document.getElementById("start");
+const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
+const message = document.getElementById("message");
+
+let score = 0;
+let timeLeft = 20;
+let gameRunning = false;
+let timer = null;
+
+function moveTarget() {
+    const maxX = arena.clientWidth - target.offsetWidth;
+    const maxY = arena.clientHeight - target.offsetHeight;
+
+    const x = target.offsetWidth / 2 +
+        Math.random() * (maxX - target.offsetWidth);
+
+    const y = target.offsetHeight / 2 +
+        Math.random() * (maxY - target.offsetHeight);
+
+    target.style.left = `${x}px`;
+    target.style.top = `${y}px`;
+}
+
+function endGame() {
+    gameRunning = false;
+    clearInterval(timer);
+
+    target.style.display = "none";
+    startButton.disabled = false;
+    startButton.textContent = "PLAY AGAIN";
+
+    message.textContent =
+        `Time is up! Your final score: ${score}`;
+}
+
+function startGame() {
+    clearInterval(timer);
+
+    score = 0;
+    timeLeft = 20;
+    gameRunning = true;
+
+    scoreDisplay.textContent = score;
+    timeDisplay.textContent = timeLeft;
+
+    message.textContent = "Click the blue target!";
+    startButton.disabled = true;
+
+    target.style.display = "block";
+    moveTarget();
+
+    timer = setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            endGame();
+        }
+    }, 1000);
+}
+
+target.addEventListener("click", () => {
+    if (!gameRunning) return;
+
+    score++;
+    scoreDisplay.textContent = score;
+    moveTarget();
+});
+
+startButton.addEventListener("click", startGame);
+</script>
+
+</body>
+</html>
