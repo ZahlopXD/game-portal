@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minellion - Game Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-frame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+        }
+
+        .external-link {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            z-index: 10;
+            padding: 9px 14px;
+            border-radius: 7px;
+            background: #438cff;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <iframe
+        class="game-frame"
+        src="https://minellion.org/"
+        title="Minellion"
+        allowfullscreen
+        allow="fullscreen; autoplay; gamepad"
+        referrerpolicy="strict-origin-when-cross-origin"
+        sandbox="allow-forms allow-modals allow-same-origin allow-scripts allow-pointer-lock allow-orientation-lock allow-presentation allow-downloads">
+    </iframe>
+
+    <a
+        class="external-link"
+        href="https://minellion.org/"
+        target="_blank"
+        rel="noopener noreferrer">
+        OPEN GAME SEPARATELY
+    </a>
+
+</body>
+</html>
